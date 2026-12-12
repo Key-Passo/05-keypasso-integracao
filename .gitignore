@@ -1,0 +1,10 @@
+﻿bin/
+build/
+dist/
+.metadata/
+*.class
+*.zip
+*.log
+*.bak
+.env
+.env.*

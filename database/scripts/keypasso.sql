@@ -1,0 +1,30 @@
+﻿CREATE DATABASE IF NOT EXISTS keypasso
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE keypasso;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL,
+    codigo_recuperacao VARCHAR(6),
+    criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS tbContato (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cel VARCHAR(20),
+    email VARCHAR(100)
+);
+
+CREATE TABLE IF NOT EXISTS anotacoes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(100) NOT NULL,
+    texto TEXT,
+    data_criacao DATETIME DEFAULT CURRENT_TIMESTAMP,
+    categoria VARCHAR(50) DEFAULT 'Outros',
+    favorito TINYINT(1) DEFAULT 0
+);
